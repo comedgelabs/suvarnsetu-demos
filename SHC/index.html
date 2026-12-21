@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shri Hari Chemicals · Chemical Catalogue</title>
+<meta name="claude:search" content="A digital product catalogue for an industrial chemicals supplier, styled like periodic-table tiles on a dark molecular-lattice opening screen. Buyers search chemicals by name, short name or CAS number, filter by type and industry, pick grade, packing and quantity, build a multi-chemical quote list and send it on WhatsApp, or request an MSDS. Includes a sample owner dashboard of quote requests. A B2B chemical price-enquiry catalogue.">
+
+<meta name="description" content="200+ industrial chemicals with grades, packing and CAS numbers. Search, pick what you need and get one quote on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shri Hari Chemicals">
+<meta property="og:title" content="Shri Hari Chemicals · Chemical Catalogue">
+<meta property="og:description" content="200+ industrial chemicals. Grades, packing, CAS numbers. One quote on WhatsApp.">
+<meta property="og:url" content="https://go.suvarnsetu.com/shrihari/">
+<meta property="og:image" content="https://go.suvarnsetu.com/shrihari/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Shri Hari Chemicals chemical catalogue">
+<link rel="artifact-thumbnail" href="og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071A2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, trustworthy, quietly confident, like a good lab.
+   IDEA: every chemical is a periodic-table tile; the brand itself is element "Pc".
+   OPENING: a live molecular lattice behind a 3D "Pc" element tile and a search bar that types chemical names. */
+:root{
+  --night:#071A2B; --night2:#0D2740; --ink:#0E2236; --ink2:#3C5268; --muted:#6F8194;
+  --paper:#FFFFFF; --bg:#F1F4F3; --line:#DFE6E8;
+  --teal:#12B5A2; --teal2:#D7F4EF; --amber:#FFB020; --amber2:#FFF1D2;
+  --flame:#F2643C; --corr:#7A5AF8; --health:#E0457B; --irr:#8A97A6; --safe:#22A86A;
+  --disp:'Space Grotesk',system-ui,sans-serif; --sans:'Manrope',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --r:18px; --shadow:0 10px 28px rgba(7,26,43,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select{font-family:inherit;color:inherit;font-size:inherit}
+button{cursor:pointer;border:0;background:none}
+sub{font-size:.62em;vertical-align:-.22em;line-height:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* ---------- demo switch ---------- */
+.demo{position:absolute;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:4px;
+  background:rgba(7,26,43,.86);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 4px 4px 12px;color:#fff;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.demo b{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--amber);margin-right:4px}
+.demo button{padding:7px 12px;border-radius:999px;color:#B9C8D6;font-weight:600}
+.demo button.on{background:#fff;color:var(--night)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;background:radial-gradient(80% 70% at 80% 0%,#12395A 0%,transparent 60%),radial-gradient(60% 60% at 0% 100%,#0B3A44 0%,transparent 60%),var(--night);color:#fff;overflow:hidden;padding:calc(66px + env(safe-area-inset-top)) 0 0}
+#lattice{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero .wrap{position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;animation:fade .6s both}
+.brand svg{width:38px;height:38px}
+.brand .nm{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:.01em}
+.brand .tg{font-size:12px;color:#93A9BD}
+.brand .loc{margin-left:auto;font-size:12px;color:#B9C8D6;border:1px solid rgba(255,255,255,.18);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.hgrid{display:grid;grid-template-columns:1fr;gap:26px;align-items:center;padding:30px 0 26px}
+@media(min-width:860px){.hgrid{grid-template-columns:1.25fr .75fr;padding:56px 0 40px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);background:rgba(18,181,162,.12);border:1px solid rgba(18,181,162,.35);padding:6px 10px;border-radius:999px;animation:fade .6s .1s both}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(18,181,162,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(18,181,162,0)}100%{box-shadow:0 0 0 0 rgba(18,181,162,0)}}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(34px,8.4vw,60px);line-height:1.02;letter-spacing:-.02em;margin-top:16px}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:inline-block;animation:up .8s cubic-bezier(.2,.9,.2,1) both}
+.hero h1 .ln:nth-child(2) span{animation-delay:.12s}
+.hero h1 .ln:nth-child(3) span{animation-delay:.24s}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),#7FE6D6 50%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes up{from{transform:translateY(105%)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.hero .lead{font-size:16px;line-height:1.55;color:#B9C8D6;max-width:520px;margin-top:14px;animation:fade .7s .35s both}
+.hsearch{position:relative;margin-top:22px;max-width:560px;animation:fade .7s .45s both}
+.hsearch input{width:100%;background:rgba(255,255,255,.96);color:var(--ink);border:0;border-radius:16px;padding:18px 120px 18px 50px;font-size:16px;outline:none;box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 0 4px rgba(18,181,162,.25)}
+.hsearch svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
+.hsearch button{position:absolute;right:7px;top:7px;bottom:7px;background:var(--teal);color:#04241F;border-radius:11px;padding:0 16px;font-weight:700;font-family:var(--disp)}
+.hsearch .ph{position:absolute;left:50px;top:50%;transform:translateY(-50%);pointer-events:none;color:#8A9AAA;font-size:16px;white-space:nowrap;overflow:hidden;max-width:calc(100% - 180px)}
+.hsearch .ph b{color:var(--ink);font-weight:600}
+.hsearch .ph i{display:inline-block;width:2px;height:18px;background:var(--teal);vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;animation:fade .7s .55s both}
+.quick button{font-size:13px;color:#D6E2EC;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);padding:7px 11px;border-radius:999px;transition:all .2s}
+.quick button:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}
+.quick span{font-size:12px;color:#7D93A8;align-self:center;margin-right:2px}
+
+/* the element tile */
+.elwrap{display:grid;place-items:center;perspective:900px;animation:fade .9s .2s both}
+.element{position:relative;width:min(250px,62vw);aspect-ratio:.86;border-radius:22px;padding:18px 18px 16px;color:#fff;
+  background:linear-gradient(155deg,rgba(18,181,162,.32),rgba(13,39,64,.85) 55%,rgba(255,176,32,.22));border:1.5px solid rgba(127,230,214,.55);
+  box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);transform-style:preserve-3d;transition:transform .25s ease-out;animation:flipin 1.2s cubic-bezier(.2,.9,.2,1) .2s both}
+@keyframes flipin{from{transform:rotateY(-80deg) rotateX(18deg) translateY(30px);opacity:0}}
+.element::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);background-size:250% 100%;animation:sheen 4.5s ease-in-out 1.6s infinite;pointer-events:none}
+@keyframes sheen{0%{background-position:150% 0}45%,100%{background-position:-60% 0}}
+.element .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;color:#BFEFE8}
+.element .sym{font-family:var(--disp);font-weight:700;font-size:min(108px,27vw);line-height:1;margin-top:14px;letter-spacing:-.03em;transform:translateZ(40px)}
+.element .sym b{color:var(--amber)}
+.element .en{font-family:var(--disp);font-weight:600;font-size:20px;margin-top:6px}
+.element .ew{font-family:var(--mono);font-size:11.5px;color:#93A9BD;margin-top:4px}
+.element .orb{position:absolute;inset:-26px;border:1px dashed rgba(127,230,214,.35);border-radius:50%;animation:spin 18s linear infinite;pointer-events:none}
+.element .orb::before{content:"";position:absolute;top:50%;left:-6px;width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px var(--amber)}
+.element .orb.o2{inset:-48px;animation-duration:26s;animation-direction:reverse;border-color:rgba(255,176,32,.25)}
+.element .orb.o2::before{background:var(--teal);box-shadow:0 0 14px var(--teal);top:12%;left:14%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.12);margin-top:6px}
+.stats div{padding:16px 6px 20px;text-align:center;font-size:12px;color:#93A9BD;line-height:1.35}
+.stats div+div{border-left:1px solid rgba(255,255,255,.12)}
+.stats b{display:block;font-family:var(--disp);font-size:22px;color:#fff;font-weight:600}
+.ticker{position:relative;z-index:2;background:var(--teal);color:#04241F;overflow:hidden;white-space:nowrap;font-family:var(--mono);font-size:12.5px;font-weight:600;padding:9px 0}
+.ticker div{display:inline-block;animation:tick 60s linear infinite}
+.ticker span{margin:0 16px}
+.ticker span::after{content:"⬡";margin-left:32px;opacity:.5}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- CATALOGUE ---------- */
+.catsec{padding:26px 0 120px}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sechead h2{font-family:var(--disp);font-size:28px;font-weight:700;letter-spacing:-.01em}
+.sechead p{color:var(--muted);font-size:14px;margin-top:3px}
+.demo-note{font-family:var(--mono);font-size:11px;color:#8A6200;background:var(--amber2);padding:5px 9px;border-radius:8px}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(241,244,243,.92);backdrop-filter:blur(10px);margin:14px -18px 0;padding:12px 18px 10px;border-bottom:1px solid transparent;transition:border-color .2s}
+.toolbar.stuck{border-color:var(--line);padding-top:calc(12px + env(safe-area-inset-top))}
+.sbox{position:relative}
+.sbox input{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 40px 13px 42px;font-size:15.5px;outline:none;transition:border-color .2s,box-shadow .2s}
+.sbox input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(18,181,162,.15)}
+.sbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.sbox .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--muted);font-size:16px;display:none}
+.sbox.has .clr{display:block}
+.tabs,.inds{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -18px 0;padding:0 18px}
+.tabs::-webkit-scrollbar,.inds::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font-family:var(--disp);font-weight:600;font-size:14px;padding:9px 14px;border-radius:12px;background:#fff;border:1.5px solid var(--line);white-space:nowrap;transition:all .15s;display:flex;align-items:center;gap:7px}
+.tabs button i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.tabs button small{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs button.on small{color:#9FB3C6}
+.inds{margin-top:8px}
+.inds span{flex:none;font-size:12px;color:var(--muted);align-self:center}
+.inds button{flex:none;font-size:13px;padding:6px 11px;border-radius:999px;border:1.5px dashed #C9D4D8;color:var(--ink2);white-space:nowrap;transition:all .15s}
+.inds button.on{border-style:solid;border-color:var(--teal);background:var(--teal2);color:#0A6E62;font-weight:700}
+.count{font-size:13px;color:var(--muted);margin:14px 0 10px}
+.count b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+
+.tile{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 12px 10px;display:flex;flex-direction:column;text-align:left;
+  transition:transform .2s,box-shadow .2s,border-color .2s;animation:rise .45s both;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(7,26,43,.12);border-color:var(--c)}
+.tile.in{border-color:var(--teal);box-shadow:0 0 0 3px rgba(18,181,162,.18)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.tile .tr{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.hz{display:flex;gap:3px}
+.hz i{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:9px;color:#fff;transform:rotate(45deg)}
+.hz i span{transform:rotate(-45deg);font-weight:700}
+.tile .fm{font-family:var(--disp);font-weight:700;font-size:22px;letter-spacing:-.01em;margin:10px 0 2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .nm{font-weight:700;font-size:14.5px;line-height:1.25}
+.tile .sy{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .cas{font-family:var(--mono);font-size:11.5px;color:var(--ink2);margin-top:8px}
+.tile .cas b{color:var(--muted);font-weight:500}
+.tile .ft{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.tile .ft small{font-size:11.5px;color:var(--muted)}
+.tile .add{font-family:var(--disp);font-weight:700;font-size:13px;background:var(--ink);color:#fff;border-radius:9px;padding:6px 10px;white-space:nowrap}
+.tile.in .add{background:var(--teal);color:#04241F}
+.tile .hit{position:absolute;inset:0;z-index:0}
+.tile .add,.tile .tr,.tile .fm{position:relative;z-index:1}
+.tile mark{background:var(--amber2);color:inherit;border-radius:3px;padding:0 1px}
+.empty{grid-column:1/-1;text-align:center;padding:30px 12px;color:var(--muted)}
+.ask{margin-top:18px;background:var(--night);color:#fff;border-radius:22px;padding:20px;display:grid;gap:12px;position:relative;overflow:hidden}
+.ask::after{content:"?";position:absolute;right:16px;top:-14px;font-family:var(--disp);font-weight:700;font-size:150px;color:rgba(18,181,162,.16)}
+.ask h3{font-family:var(--disp);font-size:21px;position:relative;z-index:1}
+.ask p{font-size:14px;color:#B9C8D6;line-height:1.5;position:relative;z-index:1;max-width:520px}
+
+/* ---------- buttons ---------- */
+.btn{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;border-radius:14px;padding:15px 16px;font-family:var(--disp);font-weight:700;font-size:16px;transition:transform .12s,filter .15s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--teal);color:#04241F}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.wa{background:#25D366;color:#06371C}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.lite{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff}
+.btn svg{width:19px;height:19px;flex:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ---------- RFQ bar ---------- */
+.rfq{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:35;width:min(560px,calc(100% - 28px));display:flex;align-items:center;gap:12px;
+  background:var(--night);color:#fff;border-radius:18px;padding:10px 10px 10px 14px;box-shadow:0 16px 40px rgba(7,26,43,.4);transform:translate(-50%,150%);transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+.rfq.on{transform:translate(-50%,0)}
+.rfq .flask{width:40px;height:40px;border-radius:12px;background:rgba(18,181,162,.18);display:grid;place-items:center;position:relative;flex:none}
+.rfq .flask svg{width:22px;height:22px;color:var(--teal)}
+.rfq .flask b{position:absolute;top:-6px;right:-6px;background:var(--amber);color:var(--night);font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+.rfq.bump .flask{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.25) rotate(-8deg)}}
+.rfq .t{flex:1;font-size:13px;color:#B9C8D6;line-height:1.3}
+.rfq .t strong{display:block;color:#fff;font-family:var(--disp);font-size:15px}
+.rfq button.go{background:var(--teal);color:#04241F;font-family:var(--disp);font-weight:700;border-radius:12px;padding:11px 14px;white-space:nowrap}
+
+/* ---------- sheets ---------- */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(7,26,43,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+@media(min-width:700px){.sheet{align-items:center}}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet .in{position:relative;width:100%;max-width:520px;background:var(--bg);border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .3s cubic-bezier(.3,1.3,.5,1);max-height:92vh;overflow:auto}
+@media(min-width:700px){.sheet .in{border-radius:24px}}
+.sheet.open .in{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:#C9D4D8;margin:0 auto 14px}
+.x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px;color:var(--ink2)}
+.phead{display:flex;gap:14px;align-items:center}
+.ptile{flex:none;width:86px;height:96px;border-radius:16px;background:var(--night);color:#fff;padding:9px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.ptile::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.ptile small{font-family:var(--mono);font-size:9.5px;color:#93A9BD}
+.ptile b{font-family:var(--disp);font-size:19px;line-height:1.05;word-break:break-word}
+.phead h3{font-family:var(--disp);font-size:23px;line-height:1.1;padding-right:30px}
+.phead p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.4}
+.specs{width:100%;border-collapse:collapse;margin-top:16px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);font-size:14px}
+.specs td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.specs tr:first-child td{border-top:0}
+.specs td:first-child{color:var(--muted);width:38%;font-size:13px}
+.specs .mono{font-family:var(--mono);font-size:13px}
+.hzrow{display:flex;flex-wrap:wrap;gap:6px}
+.hzrow span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;color:#fff}
+.lbl{font-size:13px;font-weight:700;color:var(--ink2);margin:16px 0 8px;display:flex;justify-content:space-between}
+.lbl i{font-style:normal;font-weight:500;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:9px 12px;font-size:14px;font-weight:600;transition:all .15s}
+.chips button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.qty{display:flex;gap:8px}
+.qty input{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:16px;outline:none}
+.qty input:focus,.field input:focus{border-color:var(--teal)}
+.qty select{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;font-size:15px;font-weight:600}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.uses span{font-size:12px;background:var(--teal2);color:#0A6E62;padding:4px 9px;border-radius:999px;font-weight:600}
+.dnote{font-family:var(--mono);font-size:10.5px;color:#8A6200;background:var(--amber2);padding:6px 9px;border-radius:8px;margin-top:12px;line-height:1.4}
+.acts{display:grid;gap:10px;margin-top:16px}
+.link{display:block;margin:10px auto 0;font-size:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* form */
+.field{display:block;margin-top:12px}
+.field span{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.field span i{font-style:normal;font-weight:500;color:var(--muted)}
+.field input{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px;font-size:16px;outline:none}
+.phone{display:flex;gap:8px}
+.phone .cc{flex:none;width:58px;display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;font-weight:700;color:var(--ink2)}
+.err{color:#D93B2B;font-size:13px;min-height:18px;margin-top:8px}
+.priv{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.cart{display:grid;gap:8px;margin-top:12px}
+.ci{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.ci .dot{flex:none;width:36px;height:36px;border-radius:10px;background:var(--night);color:#fff;font-family:var(--disp);font-weight:700;font-size:12px;display:grid;place-items:center;position:relative;overflow:hidden}
+.ci .dot::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+.ci div{flex:1;font-size:13px;color:var(--muted);line-height:1.35}
+.ci div b{display:block;color:var(--ink);font-size:14px}
+.ci button.ed{color:var(--ink2);margin-right:-4px}
+.ci button{width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--muted);font-size:15px;flex:none}
+.h2s{font-family:var(--disp);font-size:22px;line-height:1.15}
+.subs{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.45}
+
+/* whatsapp preview */
+.wa-screen{background:#EFE7DD;border-radius:16px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
+.wa-head{background:#075E54;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.wa-head .av{width:34px;height:34px;border-radius:50%;background:var(--night);display:grid;place-items:center}
+.wa-head .av svg{width:24px;height:24px}
+.wa-head b{font-size:14.5px;display:block}.wa-head small{font-size:11.5px;opacity:.8}
+.wa-body{padding:14px 12px 16px}
+.wa-msg{background:#DCF8C6;border-radius:12px 0 12px 12px;padding:9px 11px 20px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;margin-left:30px;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);color:#111}
+.wa-msg time{position:absolute;right:9px;bottom:4px;font-size:10.5px;color:#6B8F6B}
+.also{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.4}
+.also em{font-style:normal;font-size:20px}
+
+/* owner view */
+#owner{display:none;padding:calc(70px + env(safe-area-inset-top)) 0 60px}
+body.ownerv #owner{display:block}
+body.ownerv #buyer,body.ownerv .rfq{display:none}
+.oh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.oh h2{font-family:var(--disp);font-size:28px}
+.oh p{color:var(--muted);font-size:14px;margin-top:3px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.kpi small{font-size:12px;color:var(--muted);display:block}
+.kpi b{font-family:var(--disp);font-size:30px;font-weight:700;display:block;margin-top:2px}
+.kpi .d{font-size:12px;font-weight:700;color:var(--safe)}
+.kpi.hero{background:var(--night);color:#fff;border:0}
+.kpi.hero small{color:#93A9BD}.kpi.hero .d{color:var(--amber)}
+.ogrid{display:grid;gap:12px;margin-top:12px}
+@media(min-width:860px){.ogrid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+.card h3{font-family:var(--disp);font-size:18px}
+.card .s{font-size:13px;color:var(--muted);margin-top:2px}
+.bars{display:grid;gap:9px;margin-top:12px}
+.br{display:grid;grid-template-columns:130px 1fr 34px;align-items:center;gap:10px;font-size:13px}
+.br .b{height:22px;background:var(--bg);border-radius:7px;overflow:hidden}
+.br .b i{display:block;height:100%;width:0;border-radius:7px;transition:width 1s cubic-bezier(.3,1,.4,1)}
+.br .v{font-family:var(--disp);font-weight:700;text-align:right}
+.leads{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.leads th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 6px 8px}
+.leads td{padding:10px 6px;border-top:1px solid var(--line);vertical-align:top}
+.leads td small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+.st{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.st.n{background:var(--amber2);color:#8A6200}.st.q{background:var(--teal2);color:#0A6E62}.st.w{background:var(--ink);color:#fff}.st.r{background:#EEE8FF;color:#5B3FD0}
+.tag{font-size:11px;font-weight:700;color:#5B3FD0;background:#EEE8FF;padding:2px 7px;border-radius:999px;margin-left:4px}
+
+footer{background:var(--night);color:#93A9BD;font-size:13px;line-height:1.6;padding:28px 0 110px}
+footer b{color:#fff;font-family:var(--disp);font-size:16px}
+footer .fr{display:grid;gap:14px}
+@media(min-width:760px){footer .fr{grid-template-columns:1.2fr 1fr 1fr}}
+footer a{color:#D6E2EC;text-decoration:none}
+footer .by{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:60;background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;transition:all .3s;max-width:90vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fly{position:fixed;z-index:70;width:34px;height:34px;border-radius:10px;background:var(--teal);color:#04241F;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:12px;pointer-events:none;transition:all .7s cubic-bezier(.5,-.3,.6,1)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="demo" role="group" aria-label="Demo view"><b>DEMO</b><button class="on" id="vB">Buyer view</button><button id="vO">Owner view</button></div>
+
+<div id="buyer">
+<header class="hero">
+  <canvas id="lattice" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11Z" fill="#12B5A2"/><path d="M20 8 31 14.5v11L20 32 9 25.5v-11Z" fill="#071A2B"/><circle cx="20" cy="14" r="2.6" fill="#FFB020"/><circle cx="14.5" cy="23" r="2.6" fill="#fff"/><circle cx="25.5" cy="23" r="2.6" fill="#fff"/><path d="M20 14 14.5 23h11Z" fill="none" stroke="#7FE6D6" stroke-width="1.4"/></svg>
+      <div><div class="nm">Shri Hari Chemicals</div><div class="tg">Industrial chemicals · sourced globally</div></div>
+      <div class="loc">📍 Mumbai, India</div>
+    </div>
+    <div class="hgrid">
+      <div>
+        <span class="eyebrow"><i></i>Live catalogue · 200+ chemicals</span>
+        <h1><span class="ln"><span>Every chemical</span></span><span class="ln"><span>your plant needs.</span></span><span class="ln"><span><em>One link.</em></span></span></h1>
+        <p class="lead">Search by name, short name or CAS number. See grades and packing, add everything you need, and get one quote on WhatsApp.</p>
+        <form class="hsearch" id="hs" autocomplete="off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="hq" aria-label="Search chemicals" enterkeyhint="search">
+          <span class="ph" id="hph"></span>
+          <button type="submit">Search</button>
+        </form>
+        <div class="quick"><span>Popular:</span><button data-q="IPA">IPA</button><button data-q="MDC">MDC</button><button data-q="Caustic">Caustic soda</button><button data-q="67-64-1">67-64-1</button><button data-q="Glycerine">Glycerine</button></div>
+      </div>
+      <div class="elwrap">
+        <div class="element" id="el">
+          <span class="orb"></span><span class="orb o2"></span>
+          <div class="top"><span>200+</span><span>MUM</span></div>
+          <div class="sym">S<b>h</b></div>
+          <div class="en">Shri Hari Chemicals</div>
+          <div class="ew">Domestic &amp; import · B2B</div>
+        </div>
+      </div>
+    </div>
+    <div class="stats"><div><b>200+</b>chemicals</div><div><b>6+</b>industries served</div><div><b>Drum → Tanker</b>any quantity</div></div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+</header>
+
+<section class="catsec" id="cat">
+  <div class="wrap">
+    <div class="sechead">
+      <div><h2>Chemical catalogue</h2><p>Tap any chemical for grades, packing and MSDS.</p></div>
+      <span class="demo-note">DEMO · 15 of 200+ products</span>
+    </div>
+    <div class="toolbar" id="tb">
+      <div class="sbox" id="sbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" placeholder="Name, short name or CAS no." aria-label="Search chemicals" autocomplete="off" enterkeyhint="search">
+        <button class="clr" id="clr" aria-label="Clear search">×</button>
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <div class="inds" id="inds"></div>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <div class="ask">
+      <h3>Can't find your chemical?</h3>
+      <p>We source over 200 chemicals from domestic and international manufacturers. Tell us what you need and we'll check availability.</p>
+      <button class="btn pri" id="askAny" style="max-width:320px;position:relative;z-index:1">Request any chemical →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fr">
+      <div><b>Shri Hari Chemicals</b><br>Industrial chemicals supplier, sourcing from domestic and international manufacturers.</div>
+      <div>Mumbai, Maharashtra<br>Supplying industries across India</div>
+      <div>Sample business for demonstration.<br>Your address, phone and logo go here.</div>
+    </div>
+    <div class="by">Digital catalogue by <a href="https://comedgelabs.com" target="_blank" rel="noopener">Comedge Labs</a></div>
+  </div>
+</footer>
+</div>
+
+<!-- OWNER VIEW (sample data) -->
+<section id="owner">
+  <div class="wrap">
+    <div class="oh">
+      <div><h2>This week on your catalogue</h2><p>What buyers asked for, straight from the catalogue link.</p></div>
+      <span class="demo-note">SAMPLE DATA</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi hero"><small>Quote requests</small><b data-n="38">0</b><span class="d">▲ 12 vs last week</span></div>
+      <div class="kpi"><small>New buyers</small><b data-n="27">0</b><span class="d">▲ 8</span></div>
+      <div class="kpi"><small>MSDS / COA asked</small><b data-n="14">0</b><span class="d">▲ 5</span></div>
+      <div class="kpi"><small>Repeat buyers</small><b data-n="9">0</b><span class="d">monthly needs</span></div>
+    </div>
+    <div class="ogrid">
+      <div class="card"><h3>Most requested chemicals</h3><p class="s">Number of quote requests this week</p><div class="bars" id="topc"></div></div>
+      <div class="card"><h3>Buyers by industry</h3><p class="s">From what buyers filtered and asked for</p><div class="bars" id="topi"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px;overflow-x:auto">
+      <h3>Latest quote requests</h3><p class="s">Every request arrives complete: grade, packing, quantity, city.</p>
+      <table class="leads">
+        <thead><tr><th>Buyer</th><th>Asked for</th><th>Need</th><th>Status</th></tr></thead>
+        <tbody id="lrows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="rfq" id="rfq" aria-live="polite">
+  <div class="flask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg><b id="rN">0</b></div>
+  <div class="t"><strong id="rT">Your quote list</strong><span id="rS"></span></div>
+  <button class="go" id="rGo">Get quote →</button>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   CONFIG · Shri Hari Chemicals
+   ===================================================================== */
+const CONFIG = {
+  biz: 'Shri Hari Chemicals',
+  bizWhatsApp: '',     // e.g. '919223354488'. Empty = demo: shows what Shri Hari would receive
+  scriptUrl: '',       // Lead sheet Apps Script web app URL. Empty = nothing is sent
+  sharedKey: ''
+};
+
+/* =====================================================================
+   PRODUCTS (demo: 15 of 200+). Specs are indicative; Shri Hari to confirm.
+   hz: F flammable, C corrosive, O oxidiser, H health hazard, I irritant, S not classified
+   ===================================================================== */
+const GROUPS = [
+  { k:'sol', t:'Solvents', c:'#F2643C' },
+  { k:'acid', t:'Acids', c:'#7A5AF8' },
+  { k:'alk', t:'Alkalis & salts', c:'#12B5A2' },
+  { k:'gly', t:'Glycols & specialty', c:'#FFB020' }
+];
+const INDS = ['Pharma','Agro','Food','Personal care','Textile','Paints & coatings','Water treatment','Cleaning'];
+const P = [
+  { id:'acetone', g:'sol', n:'Acetone', f:'C<sub>3</sub>H<sub>6</sub>O', syn:['Dimethyl ketone','Propanone'], cas:'67-64-1', hsn:'2914 11 00', pur:'99.5% min', gr:['Technical','AR'], pk:['160 kg drum','Tanker'], hz:['F','I'], ind:['Pharma','Paints & coatings','Personal care'] },
+  { id:'ipa', g:'sol', n:'Iso Propyl Alcohol', f:'C<sub>3</sub>H<sub>8</sub>O', syn:['IPA','Isopropanol','2-Propanol'], cas:'67-63-0', hsn:'2905 12 20', pur:'99.8% min', gr:['Technical','IP / Pharma'], pk:['160 kg drum','Tanker'], hz:['F','I'], ind:['Pharma','Personal care','Paints & coatings','Cleaning'] },
+  { id:'mdc', g:'sol', n:'Methylene Dichloride', f:'CH<sub>2</sub>Cl<sub>2</sub>', syn:['MDC','Methylene Chloride','Dichloromethane','DCM'], cas:'75-09-2', hsn:'2903 12 00', pur:'99.9% min', gr:['Technical','Pharma'], pk:['250 kg drum','Tanker'], hz:['H','I'], ind:['Pharma','Paints & coatings','Agro'] },
+  { id:'toluene', g:'sol', n:'Toluene', f:'C<sub>7</sub>H<sub>8</sub>', syn:['Toluol','Methylbenzene'], cas:'108-88-3', hsn:'2902 30 00', pur:'99.5% min', gr:['Technical','Nitration grade'], pk:['175 kg drum','Tanker'], hz:['F','H'], ind:['Paints & coatings','Pharma','Agro'] },
+  { id:'ea', g:'sol', n:'Ethyl Acetate', f:'C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>', syn:['EA','EtOAc','Acetic ester'], cas:'141-78-6', hsn:'2915 31 00', pur:'99.8% min', gr:['Technical','Pharma'], pk:['180 kg drum','Tanker'], hz:['F','I'], ind:['Paints & coatings','Pharma'] },
+  { id:'acetic', g:'acid', n:'Acetic Acid Glacial', f:'CH<sub>3</sub>COOH', syn:['GAA','Ethanoic acid'], cas:'64-19-7', hsn:'2915 21 00', pur:'99.8% min', gr:['Technical','Food','IP'], pk:['30 kg carboy','210 kg drum','Tanker'], hz:['F','C'], ind:['Pharma','Textile','Food','Paints & coatings'] },
+  { id:'formic', g:'acid', n:'Formic Acid 85%', f:'HCOOH', syn:['Methanoic acid'], cas:'64-18-6', hsn:'2915 11 00', pur:'85%', gr:['Technical'], pk:['35 kg carboy','250 kg drum'], hz:['C','H'], ind:['Textile','Agro'] },
+  { id:'hcl', g:'acid', n:'Hydrochloric Acid', f:'HCl', syn:['Muriatic acid','HCl 30–33%'], cas:'7647-01-0', hsn:'2806 10 00', pur:'30–33%', gr:['Technical','AR'], pk:['35 kg carboy','Tanker'], hz:['C','I'], ind:['Water treatment','Textile','Pharma','Cleaning'] },
+  { id:'citric', g:'acid', n:'Citric Acid Monohydrate', f:'C<sub>6</sub>H<sub>8</sub>O<sub>7</sub>·H<sub>2</sub>O', syn:['CAM','Citric acid'], cas:'5949-29-1', hsn:'2918 14 00', pur:'99.5% min', gr:['Food','Technical'], pk:['25 kg bag'], hz:['I'], ind:['Food','Pharma','Cleaning','Personal care'] },
+  { id:'caustic', g:'alk', n:'Caustic Soda Flakes', f:'NaOH', syn:['Sodium hydroxide','Lye'], cas:'1310-73-2', hsn:'2815 11 10', pur:'98% min', gr:['Technical','Rayon grade'], pk:['25 kg bag','50 kg bag'], hz:['C'], ind:['Textile','Cleaning','Water treatment','Pharma'] },
+  { id:'sodaash', g:'alk', n:'Soda Ash Light', f:'Na<sub>2</sub>CO<sub>3</sub>', syn:['Sodium carbonate','Washing soda (anhydrous)'], cas:'497-19-8', hsn:'2836 20 10', pur:'99.2% min', gr:['Light','Dense'], pk:['50 kg bag','1 MT jumbo bag'], hz:['I'], ind:['Cleaning','Textile','Water treatment'] },
+  { id:'bicarb', g:'alk', n:'Sodium Bicarbonate', f:'NaHCO<sub>3</sub>', syn:['Baking soda','Bicarb'], cas:'144-55-8', hsn:'2836 30 00', pur:'99% min', gr:['Food','Technical','Pharma'], pk:['25 kg bag','50 kg bag'], hz:['S'], ind:['Food','Pharma','Cleaning'] },
+  { id:'glycerine', g:'gly', n:'Glycerine', f:'C<sub>3</sub>H<sub>8</sub>O<sub>3</sub>', syn:['Glycerol','Glycerin'], cas:'56-81-5', hsn:'2905 45 00', pur:'99.5% min', gr:['IP / USP','Technical'], pk:['250 kg drum','1 MT IBC'], hz:['S'], ind:['Personal care','Pharma','Food'] },
+  { id:'pg', g:'gly', n:'Propylene Glycol', f:'C<sub>3</sub>H<sub>8</sub>O<sub>2</sub>', syn:['MPG','1,2-Propanediol'], cas:'57-55-6', hsn:'2905 32 00', pur:'99.5% min', gr:['USP','Technical'], pk:['215 kg drum','1 MT IBC'], hz:['S'], ind:['Food','Pharma','Personal care'] },
+  { id:'h2o2', g:'gly', n:'Hydrogen Peroxide 50%', f:'H<sub>2</sub>O<sub>2</sub>', syn:['Peroxide','HP 50%'], cas:'7722-84-1', hsn:'2847 00 00', pur:'50%', gr:['Technical','Food'], pk:['35 kg carboy','50 kg carboy'], hz:['O','C'], ind:['Textile','Water treatment','Pharma','Cleaning'] }
+];
+const HZ = { F:['Flammable','#F2643C','🔥'], C:['Corrosive','#7A5AF8','C'], O:['Oxidiser','#E8A10E','O'], H:['Health hazard','#E0457B','!'], I:['Irritant','#8A97A6','!'], S:['Not classified','#22A86A','✓'] };
+
+/* =====================================================================
+   HELPERS + STATE
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const URLP = new URLSearchParams(location.search);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean = s => (s || '').replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
+const plain = h => h.replace(/<sub>(.*?)<\/sub>/g, '$1');
+const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+const grp = k => GROUPS.find(g => g.k === k);
+const byId = id => P.find(p => p.id === id);
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const KEY = 'shrihari_cat_v1';
+const saved = store.get(KEY) || {};
+const S = {
+  q: '', tab: 'all', ind: '',
+  cart: saved.cart || [],
+  me: saved.me || null,
+  code: saved.code || ('PC-' + Math.random().toString(36).slice(2, 6).toUpperCase()),
+  src: URLP.get('src') || 'direct'
+};
+const persist = () => store.set(KEY, { cart:S.cart, me:S.me, code:S.code });
+function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); }
+function openUrl(u){ const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+const WA = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>';
+const LOGO = '<svg viewBox="0 0 40 40"><path d="M20 2 36 11v18L20 38 4 29V11Z" fill="#12B5A2"/><path d="M20 8 31 14.5v11L20 32 9 25.5v-11Z" fill="#071A2B"/><circle cx="20" cy="14" r="2.6" fill="#FFB020"/><circle cx="14.5" cy="23" r="2.6" fill="#fff"/><circle cx="25.5" cy="23" r="2.6" fill="#fff"/></svg>';
+const hzIcons = p => `<span class="hz">${p.hz.map(h => `<i style="background:${HZ[h][1]}" title="${HZ[h][0]}"><span>${HZ[h][2]}</span></i>`).join('')}</span>`;
+const unitsFor = pk => /tanker|jumbo|ibc/i.test(pk) ? ['MT', 'kg'] : [ (pk.match(/drum|bag|carboy/i) || ['pack'])[0].toLowerCase() + 's', 'kg', 'MT' ];
+
+/* =====================================================================
+   HERO: molecular lattice + typing search + tilt
+   ===================================================================== */
+(function lattice(){
+  const cv = $('lattice'), cx = cv.getContext('2d'), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR = Math.min(devicePixelRatio || 1, 2); let W, H, nodes = [], mouse = { x:-999, y:-999 };
+  function size(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR,0,0,DPR,0,0);
+    const n = Math.round(Math.min(70, W * H / 9000));
+    nodes = Array.from({ length:n }, (_, i) => ({ x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35,
+      r: i % 7 === 0 ? 3.4 : i % 3 === 0 ? 2.4 : 1.6, c: i % 7 === 0 ? '#FFB020' : i % 3 === 0 ? '#7FE6D6' : 'rgba(255,255,255,.7)' })); }
+  function frame(){
+    cx.clearRect(0,0,W,H);
+    for (const a of nodes){ if (!RM){ a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1; } }
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++){
+      const a = nodes[i], b = nodes[j], d = Math.hypot(a.x-b.x, a.y-b.y);
+      if (d < 120){ cx.strokeStyle = `rgba(127,230,214,${(1 - d/120) * .28})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke();
+        if (d < 34){ cx.beginPath(); cx.moveTo(a.x+3,a.y+3); cx.lineTo(b.x+3,b.y+3); cx.stroke(); } }
+    }
+    for (const a of nodes){ const near = Math.hypot(a.x-mouse.x, a.y-mouse.y) < 90;
+      cx.fillStyle = a.c; cx.beginPath(); cx.arc(a.x, a.y, a.r * (near ? 1.8 : 1), 0, 7); cx.fill(); }
+    if (!RM) requestAnimationFrame(frame);
+  }
+  size(); addEventListener('resize', size); frame();
+  cv.parentNode.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse = { x:e.clientX-r.left, y:e.clientY-r.top }; });
+})();
+(function tilt(){
+  const el = $('el'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  addEventListener('pointermove', e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    el.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 14}deg)`; });
+  addEventListener('deviceorientation', e => { if (e.gamma == null) return; el.style.transform = `rotateY(${Math.max(-18, Math.min(18, e.gamma / 2))}deg) rotateX(${Math.max(-12, Math.min(12, (e.beta - 45) / 3))}deg)`; });
+})();
+(function typer(){
+  const words = ['Acetone', 'IPA 99.8%', 'MDC 250 kg drum', 'CAS 67-64-1', 'Caustic soda flakes', 'Glycerine IP'];
+  let w = 0, i = 0, del = false; const ph = $('hph'), inp = $('hq');
+  function step(){
+    if (inp.value || document.activeElement === inp){ ph.style.display = 'none'; setTimeout(step, 400); return; }
+    ph.style.display = ''; const word = words[w];
+    i += del ? -1 : 1;
+    ph.innerHTML = 'Try <b>' + esc(word.slice(0, i)) + '</b><i></i>';
+    let t = del ? 40 : 85;
+    if (!del && i === word.length){ del = true; t = 1400; }
+    else if (del && i === 0){ del = false; w = (w + 1) % words.length; t = 300; }
+    setTimeout(step, t);
+  }
+  step();
+})();
+$('tick').innerHTML = (P.map(p => `<span>${esc(p.n)} · ${p.cas}</span>`).join('')).repeat(2);
+$('hs').onsubmit = e => { e.preventDefault(); search($('hq').value); };
+document.querySelectorAll('.quick button').forEach(b => b.onclick = () => search(b.dataset.q));
+function search(v){ S.q = clean(v); S.tab = 'all'; S.ind = ''; $('q').value = S.q; render(); $('cat').scrollIntoView({ behavior:'smooth' }); if (S.q) ping('search', { query:S.q }); }
+
+/* =====================================================================
+   CATALOGUE
+   ===================================================================== */
+function matches(p){
+  if (S.tab !== 'all' && p.g !== S.tab) return false;
+  if (S.ind && !p.ind.includes(S.ind)) return false;
+  if (!S.q) return true;
+  const q = norm(S.q);
+  return [p.n, ...p.syn, p.cas, plain(p.f)].some(x => norm(x).includes(q));
+}
+function hl(text){
+  if (!S.q) return esc(text);
+  const q = S.q.trim(); const i = text.toLowerCase().indexOf(q.toLowerCase());
+  return i < 0 ? esc(text) : esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+}
+function synLine(p){
+  if (S.q){ const hit = p.syn.find(s => norm(s).includes(norm(S.q))); if (hit) return 'aka ' + hl(hit); }
+  return esc(p.syn.slice(0, 2).join(' · '));
+}
+function renderTabs(){
+  const base = P.filter(p => (!S.ind || p.ind.includes(S.ind)));
+  $('tabs').innerHTML = `<button class="${S.tab === 'all' ? 'on' : ''}" data-k="all">All <small>${base.length}</small></button>` +
+    GROUPS.map(g => `<button class="${S.tab === g.k ? 'on' : ''}" data-k="${g.k}"><i style="background:${g.c}"></i>${esc(g.t)} <small>${base.filter(p => p.g === g.k).length}</small></button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { S.tab = b.dataset.k; render(); });
+  $('inds').innerHTML = '<span>Industry:</span>' + INDS.map(i => `<button class="${S.ind === i ? 'on' : ''}">${esc(i)}</button>`).join('');
+  $('inds').querySelectorAll('button').forEach(b => b.onclick = () => { S.ind = S.ind === b.textContent ? '' : b.textContent; render(); if (S.ind) ping('industry_filter', { industry:S.ind }); });
+}
+function render(){
+  renderTabs();
+  $('sbox').classList.toggle('has', !!S.q);
+  const list = P.filter(matches);
+  $('count').innerHTML = `<b>${list.length}</b> chemical${list.length === 1 ? '' : 's'}${S.q ? ` for “${esc(S.q)}”` : ''}${S.ind ? ` used in <b>${esc(S.ind)}</b>` : ''}`;
+  $('grid').innerHTML = list.length ? list.map((p, i) => {
+    const g = grp(p.g), inC = S.cart.some(c => c.id === p.id), n = P.indexOf(p) + 1;
+    return `<article class="tile ${inC ? 'in' : ''}" style="--c:${g.c};animation-delay:${Math.min(i, 12) * .035}s">
+      <button class="hit" data-open="${p.id}" aria-label="Open ${esc(p.n)}"></button>
+      <div class="tr"><span>${String(n).padStart(3, '0')}</span>${hzIcons(p)}</div>
+      <div class="fm">${p.f}</div>
+      <div class="nm">${hl(p.n)}</div>
+      <div class="sy">${synLine(p)}</div>
+      <div class="cas"><b>CAS</b> ${hl(p.cas)}</div>
+      <div class="ft"><small>${p.gr.length} grade${p.gr.length > 1 ? 's' : ''} · ${p.pk.length} pack${p.pk.length > 1 ? 's' : ''}</small>
+        <button class="add" data-open="${p.id}">${inC ? '✓ Added' : '+ Quote'}</button></div>
+    </article>`;
+  }).join('') : `<div class="empty">No match for “${esc(S.q)}” in this demo.<br><br><button class="btn dark" style="max-width:280px;margin:0 auto" id="reqThis">Ask Shri Hari for “${esc(S.q)}” →</button></div>`;
+  $('grid').querySelectorAll('[data-open]').forEach(b => b.onclick = () => product(b.dataset.open));
+  const r = $('reqThis'); if (r) r.onclick = () => requestAny(S.q);
+}
+let qT;
+$('q').oninput = e => { S.q = clean(e.target.value); render(); clearTimeout(qT); if (S.q) qT = setTimeout(() => ping('search', { query:S.q }), 1200); };
+$('clr').onclick = () => { S.q = ''; $('q').value = ''; render(); $('q').focus(); };
+new IntersectionObserver(([e]) => $('tb').classList.toggle('stuck', e.intersectionRatio < 1), { threshold:[1], rootMargin:'-1px 0px 0px 0px' }).observe($('tb'));
+$('askAny').onclick = () => requestAny('');
+
+/* =====================================================================
+   PRODUCT SHEET
+   ===================================================================== */
+function product(id){
+  const p = byId(id); if (!p) return; const g = grp(p.g);
+  const inC = S.cart.find(c => c.id === id);
+  const st = { gr: inC ? inC.gr : p.gr[0], pk: inC ? inC.pk : p.pk[0], qty: inC ? inC.qty : '', unit: inC ? inC.unit : unitsFor(p.pk[0])[0] };
+  ping('product_view', { product:p.n });
+  try{ history.replaceState(null, '', '#p-' + id); }catch(e){}
+  const draw = () => {
+    const units = unitsFor(st.pk); if (!units.includes(st.unit)) st.unit = units[0];
+    openSheet(`<div class="grab"></div><button class="x" id="sx" aria-label="Close">×</button>
+      <div class="phead"><div class="ptile" style="--c:${g.c}"><small>CAS ${p.cas}</small><b>${p.f}</b><small>${esc(g.t)}</small></div>
+        <div><h3 id="sheetT">${esc(p.n)}</h3><p>Also called: ${esc(p.syn.join(', '))}</p></div></div>
+      <table class="specs">
+        <tr><td>CAS number</td><td class="mono">${p.cas}</td></tr>
+        <tr><td>Formula</td><td>${p.f}</td></tr>
+        <tr><td>Typical purity</td><td>${esc(p.pur)}</td></tr>
+        <tr><td>HSN code</td><td class="mono">${p.hsn}</td></tr>
+        <tr><td>Hazard</td><td><div class="hzrow">${p.hz.map(h => `<span style="background:${HZ[h][1]}">${HZ[h][0]}</span>`).join('')}</div></td></tr>
+      </table>
+      <div class="lbl">Used in</div><div class="uses">${p.ind.map(i => `<span>${esc(i)}</span>`).join('')}</div>
+      <div class="lbl">Grade</div><div class="chips" id="cg">${p.gr.map(x => `<button class="${x === st.gr ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>
+      <div class="lbl">Packing</div><div class="chips" id="cp">${p.pk.map(x => `<button class="${x === st.pk ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>
+      <div class="lbl">Quantity <i>approx. is fine</i></div>
+      <div class="qty"><input id="qn" type="number" inputmode="decimal" min="0" placeholder="e.g. 20" value="${esc(st.qty)}"><select id="qu">${units.map(u => `<option ${u === st.unit ? 'selected' : ''}>${u}</option>`).join('')}</select></div>
+      <div class="acts">
+        <button class="btn pri" id="addC">${inC ? '✓ Update in quote list' : '+ Add to quote list'}</button>
+        <div class="row2"><button class="btn ghost" id="msds">📄 Get MSDS / COA</button><button class="btn ghost" id="shr">${WA}Share</button></div>
+      </div>
+      ${inC ? '<button class="link" id="rm">Remove from quote list</button>' : ''}
+      <p class="dnote">DEMO · Specs shown are indicative. Shri Hari will confirm grade, purity and packing in the quote.</p>`);
+    $('sx').onclick = closeSheet;
+    // choices update in place: the sheet is not redrawn, so the typed quantity and the scroll position stay put
+    const pick = (box, key, then) => $(box).querySelectorAll('button').forEach(b => b.onclick = () => {
+      st[key] = b.textContent; $(box).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); then && then(); });
+    const setUnits = () => { const units = unitsFor(st.pk); if (!units.includes(st.unit)) st.unit = units[0];
+      $('qu').innerHTML = units.map(u => `<option ${u === st.unit ? 'selected' : ''}>${u}</option>`).join(''); };
+    pick('cg', 'gr'); pick('cp', 'pk', setUnits);
+    $('qn').oninput = e => st.qty = e.target.value;
+    $('qu').onchange = e => st.unit = e.target.value;
+    $('addC').onclick = e => {
+      const item = { id, gr:st.gr, pk:st.pk, qty:clean($('qn').value), unit:$('qu').value };
+      const i = S.cart.findIndex(c => c.id === id);
+      if (i >= 0) S.cart[i] = item; else { S.cart.push(item); flyToBar(e.currentTarget, p); }
+      persist(); ping('add_to_quote', { product:p.n, note:`${item.gr}, ${item.pk}, ${item.qty || '?'} ${item.unit}` });
+      closeSheet(); render(); bar(true); toast(i >= 0 ? 'Updated' : `${p.n} added to your quote list`);
+    };
+    $('msds').onclick = () => msds(p);
+    $('shr').onclick = () => {
+      const link = location.origin + location.pathname + '?src=share#p-' + id;
+      openUrl('https://wa.me/?text=' + encodeURIComponent(`${p.n} (CAS ${p.cas}) from Shri Hari Chemicals\nGrades: ${p.gr.join(', ')}\nPacking: ${p.pk.join(', ')}\n${link}`));
+      ping('product_shared', { product:p.n });
+    };
+    const rm = $('rm'); if (rm) rm.onclick = () => { S.cart = S.cart.filter(c => c.id !== id); persist(); closeSheet(); render(); bar(); };
+  };
+  draw();
+}
+function flyToBar(from, p){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const a = from.getBoundingClientRect(), f = document.createElement('div'); f.className = 'fly'; f.innerHTML = 'Sh';
+  f.style.left = (a.left + a.width / 2 - 17) + 'px'; f.style.top = (a.top) + 'px'; document.body.appendChild(f);
+  requestAnimationFrame(() => { f.style.left = (innerWidth / 2 - 240 > 20 ? innerWidth / 2 - 240 : 30) + 'px'; f.style.top = (innerHeight - 60) + 'px'; f.style.transform = 'scale(.5)'; f.style.opacity = '.3'; });
+  setTimeout(() => f.remove(), 750);
+}
+
+/* =====================================================================
+   QUOTE LIST BAR + CHECKOUT
+   ===================================================================== */
+function bar(bump){
+  const n = S.cart.length; $('rfq').classList.toggle('on', n > 0); $('rN').textContent = n;
+  $('rT').textContent = n === 1 ? '1 chemical in your quote list' : `${n} chemicals in your quote list`;
+  $('rS').textContent = S.cart.map(c => byId(c.id).n).join(', ');
+  if (bump){ $('rfq').classList.remove('bump'); void $('rfq').offsetWidth; $('rfq').classList.add('bump'); }
+}
+$('rGo').onclick = () => checkout();
+function line(c){ const p = byId(c.id); return `${p.n} – ${c.gr} – ${c.pk} – ${c.qty ? c.qty + ' ' + c.unit : 'qty to discuss'}`; }
+function checkout(){
+  const me = S.me || {};
+  openSheet(`<div class="grab"></div><button class="x" id="sx" aria-label="Close">×</button>
+    <div class="h2s" id="sheetT">Your quote list</div><p class="subs">One message to Shri Hari with everything below. Our team replies on WhatsApp.</p>
+    <div class="cart">${S.cart.map((c, i) => { const p = byId(c.id), g = grp(p.g);
+      return `<div class="ci"><span class="dot" style="--c:${g.c}">${esc(p.n.slice(0, 3))}</span><div><b>${esc(p.n)}</b>${esc(c.gr)} · ${esc(c.pk)} · ${c.qty ? esc(c.qty + ' ' + c.unit) : 'qty to discuss'}</div><button class="ed" data-e="${c.id}" aria-label="Edit ${esc(p.n)}">✎</button><button data-i="${i}" aria-label="Remove">×</button></div>`; }).join('')}</div>
+    <button class="link" id="more">+ Add more chemicals</button>
+    <label class="field"><span>Company name</span><input id="fc" maxlength="60" autocomplete="organization" placeholder="e.g. Shah Pharma Pvt Ltd" value="${esc(me.co || '')}"></label>
+    <label class="field"><span>Your name</span><input id="fn" maxlength="40" autocomplete="name" placeholder="e.g. Ramesh Shah" value="${esc(me.nm || '')}"></label>
+    <label class="field"><span>WhatsApp number</span><div class="phone"><div class="cc">+91</div><input id="fp" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="98765 43210" value="${esc(me.ph || '')}"></div></label>
+    <label class="field"><span>Delivery city</span><input id="fy" maxlength="40" autocomplete="address-level2" placeholder="e.g. Vapi" value="${esc(me.city || '')}"></label>
+    <label class="field"><span>GST number <i>(optional)</i></span><input id="fg" maxlength="15" placeholder="For the quote" value="${esc(me.gst || '')}" style="text-transform:uppercase"></label>
+    <div class="lbl">This requirement is</div>
+    <div class="chips" id="need">${['One-time','Regular (monthly)','Sample / trial'].map(x => `<button class="${(me.need || 'One-time') === x ? 'on' : ''}">${x}</button>`).join('')}</div>
+    <div class="err" id="err"></div>
+    <button class="btn wa" id="send">${WA}Send quote request</button>
+    <p class="priv">🔒 Shared only with Shri Hari Chemicals to send your quote.</p>`);
+  $('sx').onclick = closeSheet;
+  $('more').onclick = () => { closeSheet(); $('cat').scrollIntoView({ behavior:'smooth' }); };
+  document.querySelectorAll('.ci .ed').forEach(b => b.onclick = () => product(b.dataset.e));
+  document.querySelectorAll('.ci button[data-i]').forEach(b => b.onclick = () => { S.cart.splice(+b.dataset.i, 1); persist(); render(); bar(); S.cart.length ? checkout() : closeSheet(); });
+  let need = me.need || 'One-time';
+  $('need').querySelectorAll('button').forEach(b => b.onclick = () => { need = b.textContent; $('need').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+  $('fp').oninput = e => e.target.value = e.target.value.replace(/\D/g, '');
+  $('send').onclick = () => {
+    const d = readForm(); if (!d) return; d.need = need; S.me = d; persist();
+    const msg = `Hello Shri Hari Chemicals, please quote for:\n` + S.cart.map((c, i) => `${i + 1}. ${line(c)}`).join('\n') +
+      `\n\nCompany: ${d.co}\nName: ${d.nm}\nDelivery: ${d.city}${d.gst ? '\nGST: ' + d.gst : ''}\nRequirement: ${need}\nRef: ${S.code}`;
+    ping('quote_request', { products:S.cart.map(line).join(' | '), need });
+    sendToBiz(msg, 'Quote request', () => { S.cart = []; persist(); render(); bar(); });
+  };
+}
+function readForm(withCo = true){
+  const v = id => clean(($(id) || {}).value || '');
+  const d = { co:v('fc'), nm:v('fn'), ph:v('fp').replace(/\D/g, ''), city:v('fy'), gst:v('fg').toUpperCase() };
+  const err = m => { $('err').textContent = m; return null; };
+  if (withCo && d.co.length < 2) return err('Please add your company name.');
+  if (d.nm.length < 2) return err('Please add your name.');
+  if (d.ph.length !== 10 || !/^[6-9]/.test(d.ph)) return err('Please enter a 10-digit WhatsApp number.');
+  if (d.city.length < 2) return err('Please add the delivery city.');
+  if (d.gst && !/^[0-9]{2}[A-Z0-9]{13}$/.test(d.gst)) return err('GST number looks incomplete (15 characters).');
+  const cap = s => s.replace(/(^|\s)\S/g, c => c.toUpperCase());
+  d.nm = cap(d.nm); d.city = cap(d.city);
+  return Object.assign({}, S.me || {}, d);
+}
+
+/* MSDS: asks details once, then one tap */
+function msds(p){
+  const ask = m => {
+    const msg = `Hello Shri Hari Chemicals, please send the MSDS / COA for:\n${p.n} (CAS ${p.cas})\n\nCompany: ${m.co}\nName: ${m.nm}\nCity: ${m.city}\nRef: ${S.code}`;
+    ping('msds_request', { product:p.n }); sendToBiz(msg, 'MSDS request');
+  };
+  if (S.me && S.me.co){ ask(S.me); return; }
+  openSheet(`<div class="grab"></div><button class="x" id="sx" aria-label="Close">×</button>
+    <div class="h2s" id="sheetT">📄 MSDS / COA for ${esc(p.n)}</div><p class="subs">Tell us who it's for and we'll send the documents on WhatsApp.</p>
+    <label class="field"><span>Company name</span><input id="fc" maxlength="60" autocomplete="organization" placeholder="e.g. Shah Pharma Pvt Ltd"></label>
+    <label class="field"><span>Your name</span><input id="fn" maxlength="40" autocomplete="name" placeholder="e.g. Ramesh Shah"></label>
+    <label class="field"><span>WhatsApp number</span><div class="phone"><div class="cc">+91</div><input id="fp" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="98765 43210"></div></label>
+    <label class="field"><span>City</span><input id="fy" maxlength="40" autocomplete="address-level2" placeholder="e.g. Vapi"></label>
+    <div class="err" id="err"></div>
+    <button class="btn dark" id="go">Send me the MSDS →</button>
+    <p class="priv">Asked once. Next time it's one tap.</p>`);
+  $('sx').onclick = () => product(p.id);
+  $('fp').oninput = e => e.target.value = e.target.value.replace(/\D/g, '');
+  $('go').onclick = () => { const d = readForm(); if (!d) return; S.me = d; persist(); ask(d); };
+}
+
+/* request a chemical not in the list */
+function requestAny(name){
+  openSheet(`<div class="grab"></div><button class="x" id="sx" aria-label="Close">×</button>
+    <div class="h2s" id="sheetT">Request any chemical</div><p class="subs">Shri Hari checks availability across its domestic and import network.</p>
+    <label class="field"><span>Chemical name or CAS no.</span><input id="fx" maxlength="80" placeholder="e.g. Sodium Gluconate" value="${esc(name || '')}"></label>
+    <label class="field"><span>Quantity <i>(approx.)</i></span><input id="fq" maxlength="40" placeholder="e.g. 2 MT per month"></label>
+    <label class="field"><span>Company name</span><input id="fc" maxlength="60" placeholder="e.g. Shah Pharma Pvt Ltd" value="${esc((S.me || {}).co || '')}"></label>
+    <label class="field"><span>Your name</span><input id="fn" maxlength="40" placeholder="e.g. Ramesh Shah" value="${esc((S.me || {}).nm || '')}"></label>
+    <label class="field"><span>WhatsApp number</span><div class="phone"><div class="cc">+91</div><input id="fp" type="tel" inputmode="numeric" maxlength="10" placeholder="98765 43210" value="${esc((S.me || {}).ph || '')}"></div></label>
+    <label class="field"><span>Delivery city</span><input id="fy" maxlength="40" placeholder="e.g. Vapi" value="${esc((S.me || {}).city || '')}"></label>
+    <div class="err" id="err"></div>
+    <button class="btn wa" id="go">${WA}Send request</button>`);
+  $('sx').onclick = closeSheet;
+  $('fp').oninput = e => e.target.value = e.target.value.replace(/\D/g, '');
+  $('go').onclick = () => {
+    const x = clean($('fx').value); if (x.length < 2){ $('err').textContent = 'Which chemical do you need?'; return; }
+    const d = readForm(); if (!d) return; S.me = d; persist();
+    const q = clean($('fq').value);
+    const msg = `Hello Shri Hari Chemicals, do you supply:\n${x}${q ? '\nQuantity: ' + q : ''}\n\nCompany: ${d.co}\nName: ${d.nm}\nDelivery: ${d.city}\nRef: ${S.code}`;
+    ping('chemical_request', { products:x, note:q }); sendToBiz(msg, 'New chemical request');
+  };
+}
+
+/* =====================================================================
+   SENDING · demo shows exactly what Shri Hari receives
+   ===================================================================== */
+function sendToBiz(msg, kind, after){
+  if (CONFIG.bizWhatsApp){ openUrl(`https://wa.me/${CONFIG.bizWhatsApp}?text=${encodeURIComponent(msg)}`); closeSheet(); after && after(); return; }
+  const now = new Date(), hh = now.getHours() % 12 || 12, mm = String(now.getMinutes()).padStart(2, '0');
+  openSheet(`<div class="grab"></div>
+    <div style="text-align:center"><span class="demo-note">DEMO · ${esc(kind)}</span></div>
+    <div class="h2s" id="sheetT" style="text-align:center;margin-top:10px">This lands on Shri Hari's WhatsApp</div>
+    <div class="wa-screen"><div class="wa-head"><div class="av">${LOGO}</div><div><b>Shri Hari Chemicals</b><small>Sales desk</small></div></div>
+      <div class="wa-body"><div class="wa-msg">${esc(msg)}<time>${hh}:${mm} ${now.getHours() < 12 ? 'AM' : 'PM'} ✓✓</time></div></div></div>
+    <div class="also"><em>📊</em><span>The same request is saved in Shri Hari's lead sheet with the buyer's company, chemicals asked for and where they came from (website, WhatsApp share, IndiaMART, expo).</span></div>
+    <div class="acts"><button class="btn dark" id="ok">Done</button><button class="btn ghost" id="seeO">See the owner view →</button></div>`);
+  $('ok').onclick = () => { closeSheet(); after && after(); };
+  $('seeO').onclick = () => { closeSheet(); after && after(); view('owner'); };
+}
+function openSheet(html){ $('toast').classList.remove('on'); $('sheetIn').innerHTML = html; $('sheet').classList.add('open'); document.body.style.overflow = 'hidden'; $('sheetIn').scrollTop = 0; }
+function closeSheet(){ $('sheet').classList.remove('open'); document.body.style.overflow = ''; try{ if (location.hash) history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+$('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+/* =====================================================================
+   OWNER VIEW (sample data)
+   ===================================================================== */
+const OWN = {
+  top: [['Iso Propyl Alcohol', 9], ['Caustic Soda Flakes', 7], ['Methylene Dichloride', 6], ['Acetone', 5], ['Citric Acid Monohydrate', 4], ['Glycerine', 3]],
+  ind: [['Pharma', 14], ['Textile', 9], ['Cleaning', 6], ['Personal care', 5], ['Paints & coatings', 4]],
+  leads: [
+    ['Shah Pharma Pvt Ltd', 'Vapi', 'IPA IP · MDC Pharma', '20 drums + 10 drums', 'Regular', 'n', 'New'],
+    ['Aarti Textiles', 'Surat', 'Caustic Soda Flakes · H₂O₂ 50%', '5 MT + 40 carboys', 'Regular', 'q', 'Quoted'],
+    ['Glow Herbals', 'Bhiwandi', 'Glycerine IP · PG USP', '4 drums each', 'One-time', 'w', 'Order won'],
+    ['CleanMax Products', 'Thane', 'Soda Ash Light · Citric Acid', '2 MT + 500 kg', 'Regular', 'r', 'Repeat buyer'],
+    ['Sai Coatings', 'Taloja', 'Toluene · Ethyl Acetate', '1 tanker', 'Sample', 'n', 'New']
+  ]
+};
+function owner(){
+  document.querySelectorAll('.kpi b').forEach(b => { const n = +b.dataset.n; let i = 0; const t = setInterval(() => { i += Math.ceil(n / 20); b.textContent = Math.min(i, n); if (i >= n) clearInterval(t); }, 35); });
+  const bars = (list, el, col) => { const max = list[0][1]; $(el).innerHTML = list.map(([t, v]) => `<div class="br"><span>${esc(t)}</span><span class="b"><i style="background:${col}" data-w="${v / max * 100}"></i></span><span class="v">${v}</span></div>`).join('');
+    setTimeout(() => $(el).querySelectorAll('i').forEach(i => i.style.width = i.dataset.w + '%'), 80); };
+  bars(OWN.top, 'topc', 'var(--teal)'); bars(OWN.ind, 'topi', 'var(--amber)');
+  $('lrows').innerHTML = OWN.leads.map(l => `<tr><td><b>${esc(l[0])}</b><small>${esc(l[1])}</small></td><td>${esc(l[2])}</td><td>${esc(l[3])}<small>${esc(l[4])}</small></td><td><span class="st ${l[5]}">${esc(l[6])}</span></td></tr>`).join('');
+}
+function view(v){
+  document.body.classList.toggle('ownerv', v === 'owner');
+  $('vB').classList.toggle('on', v !== 'owner'); $('vO').classList.toggle('on', v === 'owner');
+  scrollTo({ top:0 }); if (v === 'owner') owner();
+}
+$('vB').onclick = () => view('buyer'); $('vO').onclick = () => view('owner');
+
+/* =====================================================================
+   LOG TO LEAD SHEET (Apps Script)
+   ===================================================================== */
+function ping(event, extra = {}){
+  if (!CONFIG.scriptUrl) return;
+  const me = S.me || {};
+  const body = JSON.stringify(Object.assign({ key:CONFIG.sharedKey, event, lead_id:S.code, company:me.co || '', name:me.nm || '', mobile:me.ph || '', city:me.city || '', gst:me.gst || '', source:S.src }, extra));
+  try{ fetch(CONFIG.scriptUrl, { method:'POST', mode:'no-cors', keepalive:true, headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body }); }catch(e){}
+}
+
+/* START */
+render(); bar();
+const m = location.hash.match(/^#p-([\w-]+)$/); if (m && byId(m[1])) setTimeout(() => product(m[1]), 400);
+ping('open');
+</script>
+</body>
+</html>
