@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Welcome to our stall</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta property="og:title" content="Welcome to our stall"><meta property="og:description" content="See our products and leave your enquiry in a minute."><meta property="og:image" content="https://go.suvarnsetu.com/expo/og.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Rubik:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--n:#13274a;--a:#f2a20a;--c:#13274a;--on:#fff}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;color:var(--n);font:16px/1.5 "DM Sans",system-ui,sans-serif;background:color-mix(in srgb,var(--c) 11%,#fff)}
+h1,h2{font-family:Rubik,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;min-height:46px}:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+#app{height:100%;display:flex;flex-direction:column}
+#log{flex:1;overflow-y:auto}
+.hero{background:var(--c);color:var(--on);text-align:center;padding:26px 20px 0;overflow:hidden}
+.hero img.lg{height:64px;max-width:220px;object-fit:contain;background:#fff;border-radius:14px;padding:8px 14px}
+.hero h1{font-size:clamp(32px,9vw,46px);margin-top:12px;animation:up .6s both}.hero p{opacity:.92;margin:6px auto 0;max-width:36ch}
+.hero .ev{display:inline-block;margin-top:12px;background:var(--a);color:#13274a;font-weight:700;border-radius:10px;padding:5px 13px;animation:up .6s .15s both}
+.shelf{display:flex;gap:10px;justify-content:center;max-width:560px;margin:22px auto 0;align-items:flex-end}
+.shelf>*{flex:1;max-width:132px;border-radius:14px 14px 0 0;overflow:hidden;background:#fff;height:88px;animation:rise .7s both}
+.shelf>:nth-child(1){animation-delay:.2s}.shelf>:nth-child(2){animation-delay:.32s;height:104px}.shelf>:nth-child(3){animation-delay:.44s;height:104px}.shelf>:nth-child(4){animation-delay:.56s}
+.shelf.op{display:grid;grid-template-columns:1fr 1fr;max-width:460px;gap:12px}.shelf.op>*{height:clamp(92px,17vh,170px)!important;max-width:none;border-radius:16px}.shelf.op>:nth-last-child(-n+2){border-radius:16px 16px 0 0}
+.ph{width:100%;height:100%;display:block;object-fit:cover}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes rise{from{transform:translateY(110%)}}
+.chat{max-width:620px;margin:0 auto;padding:18px 16px 24px;display:flex;flex-direction:column;gap:10px}
+.b{max-width:86%;padding:11px 15px;border-radius:18px 18px 18px 5px;background:#fff;align-self:flex-start;overflow-wrap:anywhere}
+.b.me{align-self:flex-end;background:var(--c);color:var(--on);border-radius:18px 18px 5px 18px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tiles>*{background:#fff;border:3px solid transparent;border-radius:17px;padding:7px 7px 10px;font-weight:700;text-align:center;position:relative;overflow-wrap:anywhere}
+.tiles .ph{height:auto;aspect-ratio:3/2;border-radius:10px;margin-bottom:7px}.tiles small{display:block;font-weight:400;font-size:14px;line-height:1.35}
+.tiles [aria-pressed=true]{border-color:var(--c)}.tiles [aria-pressed=true]::after{content:"✓";position:absolute;top:12px;right:12px;width:30px;height:30px;line-height:30px;border-radius:50%;background:var(--c);color:var(--on)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{background:#fff;border:2px solid var(--c);border-radius:23px;padding:8px 18px;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 22px;border-radius:15px;background:var(--c);color:var(--on);font-weight:700;text-decoration:none;text-align:center}
+.btn.wa{background:#0f7a45;color:#fff}.btn.gh{background:none;color:var(--n);text-decoration:underline;font-weight:500}
+.ty{background:var(--c);color:var(--on);border-radius:20px;padding:24px 20px;display:grid;gap:8px}.ty h2{font-size:29px}
+#ans{background:#fff}#ans form{display:flex;gap:10px;max-width:620px;margin:auto;padding:12px 16px max(12px,env(safe-area-inset-bottom))}
+#ans input{flex:1;min-height:52px;padding:10px 15px;border:2px solid #a9afbb;border-radius:14px}
+#err{color:#a32012;font-weight:700;max-width:620px;margin:auto;padding:8px 16px 0}#err:empty,#net:empty{display:none}
+#net{background:#fff0cc;padding:9px 16px;text-align:center;font-weight:500}
+.by{text-align:center;font-size:13px;color:#4d586e;padding-top:8px}.by a{color:inherit}
+.msg{margin:auto;padding:30px 24px;text-align:center;display:grid;gap:14px;max-width:420px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div id="app"><div class="msg"><p>Opening…</p></div></div>
+<script src="config.js"></script><script src="shared.js"></script>
+<script>
+{
+const {E,image,on}=X,C=window.EXPO,$=s=>document.querySelector(s);
+const slug=(new URLSearchParams(location.search).get('c')||'shrihari').toLowerCase();
+const mem={get(k){try{return JSON.parse(localStorage.getItem('expo-'+slug+'-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('expo-'+slug+'-'+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem('expo-'+slug+'-'+k)}catch{}}};
+const today=()=>new Date().toLocaleDateString('en-CA');
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+async function rpc(fn,body){
+  const a=new AbortController(),t=setTimeout(()=>a.abort(),15000);
+  try{const r=await fetch(C.url+'/rest/v1/rpc/'+fn,{method:'POST',signal:a.signal,keepalive:true,headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error(j?.message||'error');e.final=r.status==400&&j?.code=='P0001'&&!/Too many/.test(j.message);throw e}return j}finally{clearTimeout(t)}}
+let P,V,dirty=false,busy=false;
+const fresh=()=>({visit:uuid(),day:today(),s:0,name:'',phone:'',org:'',products:[],answers:[],done:false});
+const steps=()=>[{k:'name',q:'May I have your name?',ph:'Your name',ac:'name'},{k:'phone',q:'And your WhatsApp number?',ph:'10-digit mobile number',ac:'tel',im:'tel'},
+  {k:'org',q:'Which company are you from, and which city?',ph:'Company, city',ac:'organization'},...(P.products.length?[{k:'products',q:'What would you like to know about? You can choose more than one.'}]:[]),
+  ...(Array.isArray(P.questions)?P.questions:[]).filter(x=>x&&x.q&&x.opts?.length).map((x,i)=>({k:'x'+i,q:x.q,o:x.opts,label:x.label||x.q}))];
+// Saves one after another; if the hall has no network it keeps the details on the phone and tries again.
+async function push(){
+  if(busy||!dirty)return;busy=true;dirty=false;
+  try{await rpc('expo_visit',{p_slug:slug,p_visit:V.visit,p_name:V.name,p_phone:V.phone,p_org:V.org,p_products:V.products,p_answers:V.answers});V.saved=true;$('#net')&&($('#net').textContent='')}
+  catch(e){if(e.final){V.s=1;V.saved=false;V.done=false;busy=false;keep();draw();$('#err').textContent=e.message;return}
+    dirty=true;if($('#net'))$('#net').textContent='The network is weak here. Your details are safe on this phone, please keep this page open.';setTimeout(push,6000)}
+  busy=false;keep();if($('#st'))$('#st').textContent=dirty?'Sending your details…':'We have your details.';if(dirty)setTimeout(push,300)}
+const keep=()=>mem.set('visit',{...V,dirty});
+function go(k,v){V[k]=v;next()}
+function next(){V.s++;if(V.s>=steps().length)V.done=true;if(V.s>=2)dirty=true;keep();draw();push()}
+const wa=()=>`https://wa.me/${P.whatsapp}?text=${encodeURIComponent(`Hello ${P.name}, I visited you${P.event?' at '+P.event.name:''}.\nName: ${V.name}${V.org?'\nCompany: '+V.org:''}${V.products.length?'\nInterested in: '+V.products.join(', '):''}`)}`;
+function val(x){return x.k[0]=='x'&&x.o?V.answers.find(a=>a.label==x.label)?.value||'':x.k=='products'?V.products.join(', ')||'Just looking':V[x.k]||'Skipped'}
+function draw(){
+  const q=steps(),cur=q[V.s],old=$('#log')?.scrollTop;
+  let h='';q.forEach((x,i)=>{if(i>V.s)return;h+=`<div class="b">${E(x.q)}</div>`;if(i<V.s)h+=`<div class="b me">${E(val(x))}</div>`});
+  if(cur?.k=='products')h+=`<div class="tiles">${P.products.map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="${V.products.includes(p.name)}">${image(p,P.color)}${E(p.name)}</button>`).join('')}</div><button class="btn" data-next>${V.products.length?'Continue':'Just looking'}</button>`;
+  else if(cur?.o)h+=`<div class="opts">${cur.o.map((o,i)=>`<button type="button" data-o="${i}">${E(o)}</button>`).join('')}</div>`;
+  if(V.done)h=`<div class="ty"><h2>Thank you, ${E(V.name.split(' ')[0])}</h2><p>Our team will contact you soon. Here are our products to look at any time.</p><p id="st">${V.saved&&!dirty?'We have your details.':'Sending your details…'}</p></div>${P.whatsapp?`<a class="btn wa" href="${E(wa())}">Say hello on WhatsApp</a>`:''}
+    <div class="tiles">${P.products.map(p=>`<div>${image(p,P.color)}${E(p.name)}<small>${E(p.details)}</small></div>`).join('')}</div><button class="btn gh" data-new>Another visitor? Start again</button>`;
+  $('#app').innerHTML=`<div id="net" role="status"></div><div id="log"><div class="hero">${P.logo?`<img class="lg" alt="" src="${E(P.logo)}">`:''}<h1>${E(P.name)}</h1><p>${E(P.tagline)}</p>${P.event?`<span class="ev">Welcome to our stall at ${E(P.event.name)}${P.event.city?', '+E(P.event.city):''}</span>`:''}
+    <div class="shelf ${V.s==0&&P.products.length>3?'op':''}">${P.products.slice(0,4).map(p=>`<div>${image(p,P.color)}</div>`).join('')}</div></div>
+    <div class="chat" aria-live="polite">${h}<p class="by">${V.s<2?'By sending your details, you agree that '+E(P.name)+' may contact you about your enquiry.<br>':''}Expo QR by <a href="https://comedgelabs.com">Comedge Labs</a></p></div></div>
+    ${cur?.ph?`<div id="ans"><div id="err" role="alert"></div><form><input id="v" name="${cur.k}" autocomplete="${cur.ac}" ${cur.im?`inputmode="${cur.im}" type="tel"`:''} maxlength="${cur.k=='org'?120:80}" aria-label="${E(cur.q)}" placeholder="${cur.ph}" value="${E(V[cur.k])}"><button class="btn">Send</button></form></div>`:'<div id="err" role="alert"></div>'}`;
+  const g=$('#log');if(V.s){$('.hero h1').style.animation='none';document.querySelectorAll('.shelf>*,.ev').forEach(e=>e.style.animation='none');
+    if(V.done)g.scrollTop=$('.ty').offsetTop-12;else{const L=[...document.querySelectorAll('.b')].pop();g.scrollTop=cur.ph||cur.o?g.scrollHeight:Math.max(0,L.offsetTop-90)}if(V.s<3)$('#v')?.focus({preventScroll:true})}
+}
+const ok=p=>{const plus=/^\s*(\+|00)/.test(p);let x=p.replace(/\D/g,'');if(plus)return x.length>=10&&x.length<=15;if(x.length==11&&x[0]=='0')x=x.slice(1);if(x.length==12&&x.startsWith('91'))x=x.slice(2);return x.length==10&&/^[6-9]/.test(x)};
+document.addEventListener('submit',e=>{e.preventDefault();const k=steps()[V.s].k,v=$('#v').value.trim();
+  if(k=='name'&&!v)return $('#err').textContent='Please enter your name.';if(k=='phone'&&!ok(v))return $('#err').textContent='Please check the number. It should have 10 digits, or start with + for another country.';go(k,v)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.p!=null){const n=P.products[d.p].name;V.products=V.products.includes(n)?V.products.filter(x=>x!=n):[...V.products,n];b.setAttribute('aria-pressed',V.products.includes(n));$('[data-next]').textContent=V.products.length?'Continue':'Just looking';keep()}
+  if(d.next!=null)next();if(d.o!=null){const x=steps()[V.s];V.answers=[...V.answers.filter(a=>a.label!=x.label),{label:x.label,value:x.o[d.o]}];next()}
+  if(d.new!=null){if(dirty)return $('#net').textContent='Please wait, your details are still being sent.';mem.del('visit');V=fresh();draw()}if(d.retry!=null)start()});
+addEventListener('online',push);
+async function start(){
+  if(!C.url){$('#app').innerHTML='<div class="msg"><h2>Almost ready</h2><p>The database address is not filled in yet (config.js).</p></div>';return}
+  try{P=await rpc('expo_page',{p_slug:slug});if(P)mem.set('page',P)}catch{P=mem.get('page')||undefined}
+  if(!P){$('#app').innerHTML=P===null?'<div class="msg"><h2>This page is not active</h2><p>Please ask at the stall.</p></div>':'<div class="msg"><h2>No connection</h2><p>The network seems weak here.</p><button class="btn" data-retry>Try again</button></div>';return}
+  document.title=P.name;document.documentElement.style.setProperty('--c',P.color);document.documentElement.style.setProperty('--on',on(P.color));
+  const m=mem.get('visit');V=m&&(m.day==today()||m.dirty)?m:fresh();dirty=!!m?.dirty&&V===m;if(V.s>steps().length)V.s=steps().length;draw();push()}
+start();
+}
+</script></body></html>
